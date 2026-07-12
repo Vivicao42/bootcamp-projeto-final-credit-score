@@ -32,6 +32,37 @@ Este projeto implementou um pipeline de Engenharia de Dados completo seguindo a 
 
 ---
 
+## 🚀 Como Executar o Projeto Localmente
+
+Como o pipeline foi modularizado e containerizado, você pode testar a automação e as transformações diretamente na sua máquina seguindo os passos abaixo:
+
+### 1. Pré-requisitos
+Certifique-se de ter instalado em sua máquina:
+- **Python 3.10 ou superior**
+- **Docker e Docker Compose**
+
+### 2. Clonar o Repositório
+Abra o seu terminal e execute o comando para baixar o projeto:
+```bash
+git clone https://github.com
+cd NOME-DO-REPOSITORIO
+```
+
+### 3. Execução e Simulação da DAG do Airflow (Via CLI)
+Para validar a ordem de precedência cronológica e a integridade das 3 tasks obrigatórias (`extrair >> prata >> ouro`) sem a necessidade de subir o servidor completo do Airflow, execute o script diretamente via linha de comando:
+```bash
+python dags/dag_credit_score.py
+```
+*O console exibirá o log sequencial do pipeline sendo simulado e concluído com sucesso.*
+
+### 4. Inicialização via Docker (Ambiente Isolado)
+Para subir o ecossistema completo do Apache Airflow em um container isolado, execute o comando de build na raiz do projeto:
+```bash
+docker build -t airflow-data-girls .
+```
+
+
+
 ## 📌 3. Orquestração e Infraestrutura (Airflow & Docker)
 - **Automação:** O arquivo `dag_credit_score.py` gerencia o fluxo de dependências das tarefas, mapeando as 3 tasks obrigatórias exigidas no manual (Extração ➔ Processamento Prata/Prata ➔ Carga Ouro/Ouro). Para validação em ambiente local, os acionamentos foram testados com sucesso via CLI.
 - **Containerização:** O ambiente de microsserviço foi documentado via `Dockerfile` apontando para a imagem oficial estável do Airflow (`apache/airflow:2.7.1-python3.10`), garantindo a reprodutibilidade idêntica do pipeline em qualquer máquina de produção.
